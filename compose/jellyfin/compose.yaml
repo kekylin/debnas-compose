@@ -1,0 +1,18 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin
+    container_name: jellyfin
+    user: 0:0
+    network_mode: host
+    volumes:
+      - "${JELLYFIN_CONFIG_DIR}:/config"
+      - "${JELLYFIN_CACHE_DIR}:/cache"
+      - "${JELLYFIN_FONTS_DIR}:/usr/local/share/fonts/custom"
+      - "${JELLYFIN_FALLBACK_FONTS_DIR}:/fallback_fonts"
+      - "${JELLYFIN_MEDIA1_DIR}:/media1"
+      - "${JELLYFIN_MEDIA2_DIR}:/media2"
+    group_add:
+      - "992"
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    restart: unless-stopped

@@ -1,0 +1,26 @@
+services:
+  moviepilot:
+    stdin_open: true
+    tty: true
+    container_name: moviepilot-v2
+    hostname: moviepilot-v2
+    network_mode: host
+    volumes:
+      - "${MOVIEPILOT_CONFIG_DIR}:/config"
+      - "${MOVIEPILOT_CORE_CACHE_DIR}:/moviepilot/.cache/ms-playwright"
+      - "${MOVIEPILOT_DOWNLOADS1_DIR}:/downloads1"
+      - "${MOVIEPILOT_DOWNLOADS2_DIR}:/downloads2"
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      NGINX_PORT: "${MOVIEPILOT_NGINX_PORT}"
+      PORT: "${MOVIEPILOT_PORT}"
+      PUID: 1001
+      PGID: 1001
+      UMASK: "022"
+      TZ: Asia/Shanghai
+      AUTH_SITE: iyuu
+      IYUU_SIGN: "${MOVIEPILOT_IYUU_SIGN}"
+      SUPERUSER: "${MOVIEPILOT_SUPERUSER}"
+      MOVIEPILOT_AUTO_UPDATE: "false"
+    restart: unless-stopped
+    image: jxxghp/moviepilot-v2:latest

@@ -1,0 +1,24 @@
+services:
+  chromium:
+    image: lscr.io/linuxserver/chromium:latest
+    container_name: chromium
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      PUID: 1001
+      PGID: 1001
+      TZ: Asia/Shanghai
+      CUSTOM_USER: "${CHROMIUM_CUSTOM_USER}"
+      PASSWORD: "${CHROMIUM_PASSWORD}"
+      DOCKER_MODS: linuxserver/mods:universal-package-install
+      INSTALL_PACKAGES: fonts-noto-cjk
+      LC_ALL: zh_CN.UTF-8
+      TITLE: Chromium
+    volumes:
+      - "${CHROMIUM_CONFIG_DIR}:/config"
+      - "${CHROMIUM_SOURCES_LIST_FILE}:/etc/apt/sources.list"
+    ports:
+      - "${CHROMIUM_PORT_3000}:3000"
+      - "${CHROMIUM_PORT_3001}:3001"
+    shm_size: "2gb"
+    restart: unless-stopped

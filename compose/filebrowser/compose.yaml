@@ -1,0 +1,14 @@
+services:
+  filebrowser:
+    container_name: filebrowser
+    volumes:
+      - "${FILEBROWSER_DB_FILE}:/database/filebrowser.db"
+      - "${FILEBROWSER_SETTINGS_FILE}:/config/settings.json"
+      - "${FILEBROWSER_ROOT_DIR}:/srv"
+    environment:
+      PUID: 0
+      PGID: 0
+    ports:
+      - "${FILEBROWSER_PORT}:80"
+    restart: unless-stopped
+    image: filebrowser/filebrowser:s6

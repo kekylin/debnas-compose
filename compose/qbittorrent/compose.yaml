@@ -1,0 +1,15 @@
+services:
+  qbittorrent:
+    container_name: qbittorrent
+    environment:
+      PUID: 1001
+      PGID: 1001
+      TZ: Asia/Shanghai
+      WEBUI_PORT: "${QBITTORRENT_WEBUI_PORT}"
+    volumes:
+      - "${QBITTORRENT_CONFIG_DIR}:/config"
+      - "${QBITTORRENT_DOWNLOADS1_DIR}:/downloads1"
+      - "${QBITTORRENT_DOWNLOADS2_DIR}:/downloads2"
+    network_mode: host
+    restart: unless-stopped
+    image: linuxserver/qbittorrent:latest

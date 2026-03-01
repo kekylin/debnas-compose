@@ -1,0 +1,19 @@
+services:
+  transmission:
+    stdin_open: true
+    tty: true
+    container_name: transmission
+    environment:
+      PUID: 1001
+      PGID: 1001
+      TZ: Asia/Shanghai
+      USER: "${TRANSMISSION_USERNAME}"
+      PASS: "${TRANSMISSION_PASSWORD}"
+      TRANSMISSION_WEB_HOME: /config/transmission-web-control/
+    volumes:
+      - "${TRANSMISSION_CONFIG_DIR}:/config"
+      - "${TRANSMISSION_DOWNLOADS1_DIR}:/downloads1"
+      - "${TRANSMISSION_DOWNLOADS2_DIR}:/downloads2"
+    network_mode: host
+    restart: unless-stopped
+    image: linuxserver/transmission:4.0.5

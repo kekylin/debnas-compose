@@ -1,0 +1,18 @@
+services:
+  homepage:
+    container_name: homepage
+    environment:
+      PUID: 1001
+      PGID: 1001
+      HOMEPAGE_ALLOWED_HOSTS: "${HOMEPAGE_ALLOWED_HOSTS}"
+    ports:
+      - "${HOMEPAGE_PORT}:3000"
+    volumes:
+      - "${HOMEPAGE_CONFIG_DIR}:/app/config"
+      - "${HOMEPAGE_IMAGES_DIR}:/app/public/images"
+      - "${HOMEPAGE_ICONS_DIR}:/app/public/icons"
+      - "${HOMEPAGE_VOLUME1_DIR}:/volume_1:ro"
+      - "${HOMEPAGE_VOLUME2_DIR}:/volume_2:ro"
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    restart: unless-stopped
+    image: ghcr.io/gethomepage/homepage:latest

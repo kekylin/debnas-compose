@@ -1,0 +1,15 @@
+services:
+  iyuuplus-dev:
+    stdin_open: true
+    tty: true
+    volumes:
+      - "${IYUUPLUS_DEV_IYUU_DIR}:/iyuu"
+      - "${IYUUPLUS_DEV_DATA_DIR}:/data"
+      - "${IYUUPLUS_DEV_TORRENTS_DIR}:/torrents"
+      - "${IYUUPLUS_DEV_QBITTORRENT_BACKUP_DIR}:/qBittorrent_backup"
+      - "${IYUUPLUS_DEV_QBTMP_BACKUP_DIR}:/qbtmpBT_backup"
+    ports:
+      - "${IYUUPLUS_DEV_PORT}:8780"
+    container_name: IYUUPlus-dev
+    restart: unless-stopped
+    image: iyuucn/iyuuplus-dev:latest

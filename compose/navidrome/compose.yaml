@@ -1,0 +1,16 @@
+services:
+  navidrome:
+    container_name: navidrome
+    environment:
+      PUID: 1001
+      PGID: 1001
+      TZ: Asia/Shanghai
+      ND_LOGLEVEL: info
+      ND_DEFAULTLANGUAGE: zh-Hans
+    ports:
+      - "${NAVIDROME_PORT}:4533"
+    volumes:
+      - "${NAVIDROME_DATA_DIR}:/data"
+      - "${NAVIDROME_MUSIC_DIR}:/music:ro"
+    restart: unless-stopped
+    image: deluan/navidrome:latest

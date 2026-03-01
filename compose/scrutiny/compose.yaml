@@ -1,0 +1,25 @@
+services:
+  scrutiny:
+    stdin_open: true
+    tty: true
+    ports:
+      - "${SCRUTINY_WEB_PORT}:8080"
+      - "${SCRUTINY_INFLUXDB_PORT}:8086"
+    volumes:
+      - "${SCRUTINY_CONFIG_DIR}:/opt/scrutiny/config"
+      - "${SCRUTINY_INFLUXDB_DIR}:/opt/scrutiny/influxdb"
+      - /run/udev:/run/udev:ro
+    environment:
+      COLLECTOR_CRON_SCHEDULE: "0 * * * *"
+      TZ: Asia/Shanghai
+    cap_add:
+      - SYS_RAWIO
+      - SYS_ADMIN
+    devices:
+      - "${SCRUTINY_DEVICE_1}"
+      - "${SCRUTINY_DEVICE_2}"
+      - "${SCRUTINY_DEVICE_3}"
+      - "${SCRUTINY_DEVICE_4}"
+    container_name: scrutiny
+    restart: unless-stopped
+    image: ghcr.io/analogj/scrutiny:master-omnibus
