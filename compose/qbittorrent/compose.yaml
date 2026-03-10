@@ -2,8 +2,8 @@ services:
   qbittorrent:
     container_name: qbittorrent
     environment:
-      PUID: 1001
-      PGID: 1001
+      PUID: "${PUID}"
+      PGID: "${PGID}"
       TZ: Asia/Shanghai
       WEBUI_PORT: "${QBITTORRENT_WEBUI_PORT}"
     volumes:

@@ -4,8 +4,8 @@ services:
     tty: true
     container_name: transmission
     environment:
-      PUID: 1001
-      PGID: 1001
+      PUID: "${PUID}"
+      PGID: "${PGID}"
       TZ: Asia/Shanghai
       USER: "${TRANSMISSION_USERNAME}"
       PASS: "${TRANSMISSION_PASSWORD}"

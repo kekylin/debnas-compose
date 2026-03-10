@@ -2,8 +2,8 @@ services:
   homepage:
     container_name: homepage
     environment:
-      PUID: 1001
-      PGID: 1001
+      PUID: "${PUID}"
+      PGID: "${PGID}"
       HOMEPAGE_ALLOWED_HOSTS: "${HOMEPAGE_ALLOWED_HOSTS}"
     ports:
       - "${HOMEPAGE_PORT}:3000"

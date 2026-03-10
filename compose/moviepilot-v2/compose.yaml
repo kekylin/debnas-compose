@@ -14,8 +14,8 @@ services:
     environment:
       NGINX_PORT: "${MOVIEPILOT_NGINX_PORT}"
       PORT: "${MOVIEPILOT_PORT}"
-      PUID: 1001
-      PGID: 1001
+      PUID: "${PUID}"
+      PGID: "${PGID}"
       UMASK: "022"
       TZ: Asia/Shanghai
       AUTH_SITE: iyuu

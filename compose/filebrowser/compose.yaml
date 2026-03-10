@@ -6,8 +6,8 @@ services:
       - "${FILEBROWSER_SETTINGS_FILE}:/config/settings.json"
       - "${FILEBROWSER_ROOT_DIR}:/srv"
     environment:
-      PUID: 0
-      PGID: 0
+      PUID: "${PUID}"
+      PGID: "${PGID}"
     ports:
       - "${FILEBROWSER_PORT}:80"
     restart: unless-stopped

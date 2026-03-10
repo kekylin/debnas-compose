@@ -2,8 +2,8 @@ services:
   navidrome:
     container_name: navidrome
     environment:
-      PUID: 1001
-      PGID: 1001
+      PUID: "${PUID}"
+      PGID: "${PGID}"
       TZ: Asia/Shanghai
       ND_LOGLEVEL: info
       ND_DEFAULTLANGUAGE: zh-Hans

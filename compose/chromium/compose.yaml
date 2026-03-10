@@ -5,8 +5,8 @@ services:
     security_opt:
       - seccomp:unconfined
     environment:
-      PUID: 1001
-      PGID: 1001
+      PUID: "${PUID}"
+      PGID: "${PGID}"
       TZ: Asia/Shanghai
       CUSTOM_USER: "${CHROMIUM_CUSTOM_USER}"
       PASSWORD: "${CHROMIUM_PASSWORD}"
